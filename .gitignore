@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────────────────────────
+# Dependências
+# ─────────────────────────────────────────────────────────────────
+node_modules/
+
+# ─────────────────────────────────────────────────────────────────
+# Dados gerados em runtime
+# Contêm credenciais de clientes, notas fiscais e a chave de cifra.
+# NUNCA versionar.
+# ─────────────────────────────────────────────────────────────────
+data/
+data_backup*/
+logs/
+
+# Chave mestra de criptografia (AES-256-GCM) — gerada localmente
+*.chave
+
+# Banco SQLite — coberto por data/, mas ignorado também aqui caso DB_PATH
+# aponte para um caminho fora de data/ (ex.: variável de ambiente customizada)
+*.db
+*.db-wal
+*.db-shm
+
+# ─────────────────────────────────────────────────────────────────
+# Variáveis de ambiente locais (segredos)
+# Versionamos apenas o .env.example (sem segredos).
+# ─────────────────────────────────────────────────────────────────
+.env
+
+# ─────────────────────────────────────────────────────────────────
+# Arquivos gerados automaticamente
+# ─────────────────────────────────────────────────────────────────
+
+# Planilha modelo — regenerável a qualquer momento com: npm run modelo
+# (versionamos uma cópia de exemplo na raiz; a regeração local fica ignorada)
+/modelo-planilha.xlsx
+
+# ─────────────────────────────────────────────────────────────────
+# Saídas de testes e ferramentas de desenvolvimento
+# ─────────────────────────────────────────────────────────────────
+coverage/
+playwright-report/
+test-results/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ─────────────────────────────────────────────────────────────────
+# Configuração de editores / agentes de IA (específicos da máquina)
+# ─────────────────────────────────────────────────────────────────
+.claude/
+.vscode/
+.idea/
+
+# ─────────────────────────────────────────────────────────────────
+# Sistema operacional
+# ─────────────────────────────────────────────────────────────────
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
