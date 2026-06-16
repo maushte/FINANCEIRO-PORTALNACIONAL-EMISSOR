@@ -1,0 +1,176 @@
+{
+    "_comentario": "Seletores do Portal Nacional NFS-e. Cada seletor pode ser uma STRING ou uma LISTA na ordem de prioridade [primario, fallback...]. Os helpers tentam o primario e caem para o fallback. Prefixos aceitos: 'xpath=', CSS (#id/.classe/[attr]), 'label=', 'placeholder=', 'text=', 'role=role:Nome'.",
+    "_status": "Recalibrado em 2026-06 com XPaths reais informados pelo usuario. Versao EMISSOR-ONLY: o fluxo emite e captura numero+chave por leitura de tela; NAO baixa DANFSe/XML (sem captcha de download). Lucro Presumido no Passo 1 e o HTML do municipio (Passo 2) serao refinados depois.",
+
+    "login": {
+        "_nota": "NAO ALTERAR — fluxo de login esta fixo e validado.",
+        "campoUsuario": "#Inscricao",
+        "campoSenha": "#Senha",
+        "botaoEntrar": "button[type=\"submit\"]",
+        "indicadorLogado": "a[href=\"/EmissorNacional/Login/Sair\"]"
+    },
+
+    "menu": {
+        "_nota": "Menu primario; o EmissorPortal cai para navegacao por URL apenas se o menu falhar.",
+        "botaoMenuNovaNfse": [
+            "xpath=//*[@id='navbar']/ul/li[2]",
+            "a.dropdown-toggle:has(img[src*='menu-nova-35.svg'])"
+        ],
+        "botaoEmissaoCompleta": [
+            "xpath=//*[@id='navbar']/ul/li[2]/ul/li[2]/a",
+            "a[href*='DPS/Pessoas']:has-text('Emissão completa')"
+        ],
+        "acessoRapidoEmissaoCompleta": "a[href*='DPS/Pessoas/NovaNFSe']"
+    },
+
+    "passo1Pessoas": {
+        "_nota": "SPA: a URL fica em /DPS/Pessoas em todos os passos. Data de competencia exige blur (TAB) e dispara atualizacao AJAX dos dados do prestador.",
+        "dataCompetencia": [
+            "xpath=//*[@id='DataCompetencia']",
+            "#DataCompetencia"
+        ],
+        "prestadorMunicipioChosen": "xpath=//*[@id='Prestador_EnderecoNacional_CodigoMunicipio_chosen']/a/span",
+        "prestadorInscricao": "#Prestador_Inscricao",
+
+        "_nota_regimeSN": "Dropdown Chosen do Regime de Apuracao do Simples Nacional.",
+        "regimeApuracaoSN_chosen_abrir": "xpath=//*[@id='SimplesNacional_RegimeApuracaoTributosSN_chosen']/a/span",
+        "regimeApuracaoSN_chosen_opcao1": "xpath=//*[@id='SimplesNacional_RegimeApuracaoTributosSN_chosen']/div/ul/li[2]",
+        "painelRegimeSN": "#pnlRegimeApuracaoTributosSN",
+
+        "_nota_regimeLP": "PENDENTE: seletores do regime para Lucro Presumido (serao informados). Vazios = etapa ignorada (guardada por calibrado()).",
+        "regimeApuracaoLP_chosen_abrir": "",
+        "regimeApuracaoLP_chosen_opcao": "",
+
+        "_nota_tomador": "Radio 'Brasil' estilizado: clicar no <i>; fallback no <input> nativo.",
+        "tomadorOpcaoBrasil": [
+            "xpath=//*[@id='pnlTomador']/div[1]/div/div/div[2]/label/span/i",
+            "input[name='Tomador.LocalDomicilio'][value='1']"
+        ],
+        "tomadorCpfCnpj": [
+            "xpath=//*[@id='Tomador_Inscricao']",
+            "#Tomador_Inscricao"
+        ],
+        "botaoBuscarTomador": "#btn_Tomador_Inscricao_pesquisar",
+        "tomadorNome": "#Tomador_Nome",
+        "botaoAvancar": [
+            "xpath=//*[@id='btnAvancar']/span",
+            "#btnAvancar"
+        ]
+    },
+
+    "passo2Servico": {
+        "_nota": "Municipio e CTN sao Select2 AJAX. O 'abrir' e o span renderizado; o 'Nativo' e o <select> usado para pre-checagem via jQuery. Busca do municipio e instavel — usar busca parcial.",
+        "municipioPrestacao": [
+            "xpath=//*[@id='pnlLocalPrestacao']/div/div/div[2]/div/span[1]/span[1]/span",
+            "#select2-LocalPrestacao_CodigoMunicipioPrestacao-container"
+        ],
+        "municipioPrestacaoNativo": "#LocalPrestacao_CodigoMunicipioPrestacao",
+        "codigoTributacaoNacional": [
+            "xpath=//*[@id='pnlServicoPrestado']/div/div[1]/div/div/span[1]/span[1]/span",
+            "#select2-ServicoPrestado_CodigoTributacaoNacional-container"
+        ],
+        "codigoTributacaoNacionalNativo": "#ServicoPrestado_CodigoTributacaoNacional",
+        "buscaSelect2": ".select2-search__field",
+        "_nota_issqn": "Pergunta 'imunidade/exportacao/nao incidencia do ISSQN?' — selecionar NAO.",
+        "tributacaoIssqnNao": [
+            "xpath=//*[@id='pnlServicoPrestado']/div/div[3]/div/div[1]/label/span/i",
+            "input[name='ServicoPrestado.HaExportacaoImunidadeNaoIncidencia'][value='0']"
+        ],
+        "descricaoServico": [
+            "xpath=//*[@id='ServicoPrestado_Descricao']",
+            "#ServicoPrestado_Descricao"
+        ],
+        "botaoAvancar": [
+            "button[type='submit']:has-text('Avançar')",
+            "role=button:Avançar"
+        ]
+    },
+
+    "passo3Valores": {
+        "_nota": "Valores. Retenção ISSQN vem da planilha (Sim/Nao). PIS/COFINS e Tipo de Retencao sao Chosen. Valor Aproximado difere por regime.",
+        "valorServico": [
+            "xpath=//*[@id='Valores_ValorServico']",
+            "#Valores_ValorServico"
+        ],
+
+        "_nota_retencao": "Radios estilizados (clicar no <i>). Verificado com HTML real (2026-06).",
+        "retencaoIssqnNao": "xpath=//*[@id='pnlOperacaoTributavel']/div[3]/div[2]/div[1]/div/label/span/i",
+        "retencaoIssqnSim": "xpath=//*[@id='pnlOperacaoTributavel']/div[3]/div[2]/div[2]/div/label/span/i",
+        "retencaoTomador": "xpath=//*[@id='pnlRetencao']/div[1]/div/div[1]/div/label/span/i",
+        "issqnAliquotaInformada": [
+            "xpath=//*[@id='ISSQN_AliquotaInformada']",
+            "#ISSQN_AliquotaInformada"
+        ],
+
+        "_nota_deducao": "Deducao/Reducao da BC do ISSQN — campo OBRIGATORIO. Padrao: Nao. XPath confirmado com HTML real: div[8] de pnlOperacaoTributavel.",
+        "deducaoReducaoNao": [
+            "xpath=//*[@id='pnlOperacaoTributavel']/div[8]/div/div[1]/div/label/span/i",
+            "input[name='ISSQN.HaDeducaoReducao'][value='0']"
+        ],
+        "deducaoReducaoSim": [
+            "xpath=//*[@id='pnlOperacaoTributavel']/div[8]/div/div[2]/div/label/span/i",
+            "input[name='ISSQN.HaDeducaoReducao'][value='1']"
+        ],
+
+        "_nota_pisCofins": "Chosen 'Situacao Tributaria PIS/COFINS'. SN=Nenhum (li[2]); LP=01 Operacao Tributavel (li[3]).",
+        "situacaoTributariaPisCofins_abrir": "xpath=//*[@id='TributacaoFederal_PISCofins_SituacaoTributaria_chosen']/a/span",
+        "situacaoTributariaPisCofins_opcaoSN": "xpath=//*[@id='TributacaoFederal_PISCofins_SituacaoTributaria_chosen']/div/ul/li[2]",
+        "situacaoTributariaPisCofins_opcaoLP": "xpath=//*[@id='TributacaoFederal_PISCofins_SituacaoTributaria_chosen']/div/ul/li[3]",
+
+        "_nota_tipoRetencao": "Chosen 'Tipo de Retencao PIS/COFINS' — PIS/COFINS/CSLL Nao Retidos (li[2]).",
+        "tipoRetencaoPisCofins_abrir": "xpath=//*[@id='TributacaoFederal_PISCofins_TipoRetencao_chosen']/a",
+        "tipoRetencaoPisCofins_opcaoNaoRetidos": "xpath=//*[@id='TributacaoFederal_PISCofins_TipoRetencao_chosen']/div/ul/li[2]",
+
+        "_nota_valorAproximadoSN": "SN: 'Informar Aliquota do Simples Nacional' + campo da aliquota.",
+        "radioInformarAliquotaSN": "xpath=//*[@id='pnlOpcaoParaEPP']/div[1]/div/label/span/i",
+        "aliquotaSimples": [
+            "xpath=//*[@id='pnlValorAliquotaSN']//input",
+            "#ValorTributos_AliquotaSN"
+        ],
+
+        "_nota_valorAproximadoLP": "LP: 'Configurar os valores percentuais correspondentes' + Federal/Estadual/Municipal. div[3]=radio Configurar (confirmado HTML real); div[4]=pnlValoresPercentuais (container, nao o radio).",
+        "radioConfigurarPercentuais": "xpath=//*[@id='pnlValorTributos']/div/div[3]/label/span/i",
+        "percentualFederal": [
+            "xpath=//*[@id='ValorTributos_PercentualTotalFederal']",
+            "#ValorTributos_PercentualTotalFederal"
+        ],
+        "percentualEstadual": [
+            "xpath=//*[@id='ValorTributos_PercentualTotalEstadual']",
+            "#ValorTributos_PercentualTotalEstadual"
+        ],
+        "percentualMunicipal": [
+            "xpath=//*[@id='ValorTributos_PercentualTotalMunicipal']",
+            "#ValorTributos_PercentualTotalMunicipal"
+        ],
+
+        "botaoAvancar": [
+            "button[type='submit'].has-spin:has-text('Avançar')",
+            "button[type='submit']:has-text('Avançar')",
+            "role=button:Avançar"
+        ]
+    },
+
+    "passo4Resumo": {
+        "_nota": "Tela de resumo/auditoria e emissao final. A presenca do btnProsseguir indica que estamos no resumo.",
+        "telaResumo": [
+            "xpath=//*[@id='btnProsseguir']",
+            "#btnProsseguir"
+        ],
+        "areaResumo": ".panel, .box, form",
+        "botaoProsseguir": [
+            "xpath=//*[@id='btnProsseguir']/span",
+            "#btnProsseguir"
+        ],
+        "_nota_sucesso": "Mensagem exibida apos emissao bem-sucedida — validar explicitamente.",
+        "mensagemSucesso": [
+            "div.alert-success.alert:has-text('sucesso')",
+            "div.alert-success:has-text('gerada')",
+            ".alert-success"
+        ],
+        "_nota_chave": "Emissor-only: apos emitir, capturamos numero e chave (50 digitos) por LEITURA da tela — sem download de DANFSe/XML. 'linksComChave' e 'chaveAcessoTexto' sao fontes alternativas da chave (href dos links de visualizacao e texto do resumo).",
+        "numeroNfse": "#NumeroNFSe, #txtNumeroNFSe",
+        "chaveAcesso": "#ChaveAcesso, #txtChaveAcesso",
+        "linksComChave": ["#btnVisualizar", "#btnDownloadXml", "#btnDownloadDANFSE"],
+        "chaveAcessoTexto": "dl.dl-horizontal dd"
+    }
+}

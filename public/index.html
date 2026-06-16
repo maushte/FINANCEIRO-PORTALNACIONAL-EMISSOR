@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emissor de NFS-e — Portal Nacional</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="marca">
+        <h1>Emissor NFS-e</h1>
+        <small>Portal Nacional</small>
+      </div>
+      <nav>
+        <ul class="menu" id="menu">
+          <li><a href="#/importar"  data-rota="importar"><span class="ico">▤</span><span class="rotulo-menu">Importar Planilha</span></a></li>
+          <li><a href="#/historico" data-rota="historico"><span class="ico">≣</span><span class="rotulo-menu">Histórico</span></a></li>
+        </ul>
+      </nav>
+      <div class="rodape" id="rodape-versao">v—</div>
+    </aside>
+
+    <div class="conteudo">
+      <div class="barra-topo">
+        <h2 id="titulo-pagina">Importar Planilha</h2>
+        <div id="badge-modo" class="badge">carregando…</div>
+      </div>
+      <main class="area" id="view"></main>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

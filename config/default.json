@@ -1,0 +1,83 @@
+{
+  "_comentario": "Parametros operacionais centralizados. Valores podem ser sobrescritos por variaveis de ambiente (.env).",
+
+  "servidor": {
+    "porta": 3000,
+    "host": "127.0.0.1"
+  },
+
+  "operacao": {
+    "modo": "simulacao",
+    "emissor": "simulado",
+    "concorrencia": 2,
+    "mostrarBrowser": false
+  },
+
+  "portal": {
+    "url": "https://www.nfse.gov.br/EmissorNacional",
+    "ambiente": "producao"
+  },
+
+  "fila": {
+    "_comentario": "Politica de reprocessamento de notas que falharem.",
+    "maxTentativas": 3,
+    "backoffInicialMs": 5000,
+    "backoffFatorMultiplicador": 2,
+    "backoffMaxMs": 60000,
+    "intervaloOciosoMs": 1500
+  },
+
+  "timeouts": {
+    "_comentario": "Tempos limite (ms) para a automacao do browser.",
+    "navegacaoMs": 90000,
+    "acaoMs": 40000,
+    "esperaCampoMs": 30000,
+    "downloadMs": 120000,
+    "captchaModalMs": 1500,
+    "passoProntoMs": 10000,
+    "reloadCurtoMs": 12000,
+    "pausaAntesAcaoMs": 900,
+    "estabilidadeRedeMs": 1200
+  },
+
+  "resiliencia": {
+    "_comentario": "Politica de re-tentativa da automacao (login e navegacao da emissao). Defaults preservam o comportamento anterior.",
+    "maxTentativasLogin": 10,
+    "maxTentativasNavegacao": 3,
+    "maxRefresh403": 2,
+    "delayReloadMs": 3000
+  },
+
+  "tributacao": {
+    "_comentario": "Padroes do Passo 3 (Valores). A planilha cobre regime (SN/LP) e retencao do ISSQN (Sim/Nao); estes sao os valores fixos por regime, editaveis sem mexer no codigo.",
+    "aliquotaSimplesPadrao": 6.0,
+    "issqnRetido": {
+      "_comentario": "Usado quando RETENCAO_ISSQN = Sim.",
+      "retentor": "Tomador",
+      "aliquota": 5.0
+    },
+    "lucroPresumido": {
+      "_comentario": "Percentuais do Valor Aproximado dos Tributos (Lei da Transparencia) para nao optantes do Simples.",
+      "percentualFederal": 10.5,
+      "percentualEstadual": 0.0,
+      "percentualMunicipal": 5.0,
+      "pisAliquota": 0.65,
+      "cofinsAliquota": 3.0
+    }
+  },
+
+  "armazenamento": {
+    "_comentario": "Caminhos relativos a raiz do projeto. Criados automaticamente.",
+    "pastaDados": "data",
+    "pastaNotas": "data/notas",
+    "pastaErros": "data/erros",
+    "pastaAuditoria": "data/auditoria",
+    "arquivoBanco": "data/emissor.db",
+    "pastaLogs": "logs",
+    "arquivoChave": "data/sistema.chave"
+  },
+
+  "log": {
+    "nivel": "info"
+  }
+}

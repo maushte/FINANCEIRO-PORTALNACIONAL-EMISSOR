@@ -1,0 +1,33 @@
+{
+  "name": "portal-emissor-nfse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Emissor de NFS-e em lote no Portal Nacional via automacao de browser (uso local). Apenas emite; nao baixa DANFSe/XML.",
+  "author": "Matheus V Campos",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --experimental-sqlite --no-warnings src/server.js",
+    "dev": "node --experimental-sqlite --no-warnings --watch src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "calibrar": "node --experimental-sqlite --no-warnings scripts/calibrar-seletores.js",
+    "modelo": "node --experimental-sqlite --no-warnings scripts/gerar-modelo.js",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "pino": "^9.6.0",
+    "pino-pretty": "^13.0.0",
+    "playwright": "^1.49.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.8"
+  }
+}
